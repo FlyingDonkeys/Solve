@@ -124,12 +124,11 @@ async function runIngestion() {
 				CONTENT RULES:
 				- Transcribe questions and solutions WORD-FOR-WORD from the source. Do not paraphrase, summarize, or reword any mathematical or English content. You must include the number of marks of every question/question part in the SAME LINE.
 				- Diagrams, Figures & Graph Handling:
-          * OVERRIDE RULE: You are permitted to reword ONLY to eliminate visual diagram dependencies. Transcribe all other text word-for-word.
-          * Instructional phrasing is included: rewording extends to instructions like "with the aid of a diagram," "sketch on the same axes," or "using the diagram above" — rewrite these as direct instructions to produce the required argument/values in text (e.g. "with the aid of a diagram, show that..." → "by comparing the relevant areas, show that...").   
+          * OVERRIDE RULE: You are permitted to reword ONLY to eliminate visual diagram dependencies (with the exception of graphs). Transcribe all other text word-for-word.
           * Never mention or imply the existence of a visual artifact. Ban phrases such as "the diagram shows", "as seen below", "refer to the figure", or "in the sketch".
           * Geometric & Physical Scenarios: Convert visual descriptions into declarative mathematical statements (e.g., convert "The diagram shows a rectangle of width 3a and height b with a semicircle..." to "Consider a rectangle of width 3a and height b with a semicircle centered on top of the rectangle.").
           * Graph Descriptions (Questions & Solutions): 
-            - If a question premise or marked solution describes or requires a graph sketch, represent it textually by stating its critical features in standard mathematical prose: stationary/turning points, axial intercepts, equations of asymptotes, and endpoints (specifying whether they are inclusive or exclusive).
+            - If a question premise describes a graph sketch that is required to solve the question, OMIT the entire question completely. However if the question explicitly gives the equation of the graph, keep the question but only give the candidate the graph's equation without mention of the original diagram.
             - In solutions, present graph features cleanly (e.g., "[Sketch details: Curve y = f(x) with turning point at (2,0), vertical asymptote x = 0, and horizontal asymptote y = k]").
           * Omission Fallback: If a question relies strictly on a visual diagram that CANNOT be completely, unambiguously, and accurately formulated into pure text/LaTeX without losing solvability, OMIT the entire question entry entirely.
 				- If the markers' report has a "Remarks" or "Comments" column separate from the "Solution" column — extract only the Solution column content as the answer. Discard remarks/comments columns entirely (they are examiner notes, not part of the solution).
