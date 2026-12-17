@@ -19,8 +19,7 @@ export async function fetchQuestions(
         Subtopics: subtopics (*)
       )
     `)
-    .order("created_at", { ascending: true })
-    .order("id", { ascending: true })
+    .order("created_at", { ascending: false })
     .range(offset, offset + QUESTION_BATCH_SIZE - 1);
 
   if (error) {
