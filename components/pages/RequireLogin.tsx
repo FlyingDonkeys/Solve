@@ -16,7 +16,7 @@ export async function RequireLogin({ reason, path }: RequireLoginProps) {
         <SignInButton />
       </form>
       <p className="text-xs leading-5 text-muted-foreground">You’ll be taken back here after signing in.</p>
-      <Link href="/" className="rounded text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Back to home</Link>
+      <Link href="/" className="rounded text-sm text-muted-foreground underline-offset-4 hover:text-foreground">Back to home</Link>
     </StatePanel>
   );
 }

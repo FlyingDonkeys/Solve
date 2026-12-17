@@ -22,6 +22,7 @@ export type Database = {
           id: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -51,13 +52,16 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          is_restricted: boolean
           last_seen: string | null
           practice_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
           id: string
+          is_restricted?: boolean
           last_seen?: string | null
           practice_count?: number
         }
@@ -65,6 +69,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          is_restricted?: boolean
           last_seen?: string | null
           practice_count?: number
         }
@@ -77,6 +82,7 @@ export type Database = {
           question_id: number
           subtopic_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -117,6 +123,7 @@ export type Database = {
           video_id: string | null
           year_of_question: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -150,6 +157,7 @@ export type Database = {
           resource_id: string
           resource_type: Database["public"]["Enums"]["resource_type"] | null
         }
+        ComputedFields: never
         Insert: {
           bucket_id?: string | null
           created_at?: string
@@ -179,6 +187,7 @@ export type Database = {
           related_topic_name: string | null
           subtopic_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -207,6 +216,7 @@ export type Database = {
           id: number
           topic_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -224,7 +234,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      update_activity: { Args: never; Returns: undefined }
+      update_activity: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       resource_dificulty: "Standard" | "Advanced" | "Further Reading"

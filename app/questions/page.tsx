@@ -5,7 +5,8 @@ import { fetchQuestions } from "@/lib/question-data";
 import type { TopicGroup } from "@/types/questions";
 import { createClient } from "@/lib/supabase/server";
 import { ErrorPage } from "@/components/ErrorPage";
-import { RequireLogin } from "@/components/RequireLogin";
+import { RequireLogin } from "@/components/pages/RequireLogin";
+import { RequireAccess } from "@/components/pages/RequireAccess";
 import { cacheLife } from 'next/cache'
 
 async function fetchTopicGroups(): Promise<TopicGroup[]> {
@@ -46,6 +47,14 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/questi
     )
   }
   
+  // Check if the user is restricted, guaranteed unique
+  const { data } = await adminClient.from("profiles").select("*").eq("id", user.id).single()
+  if (data && data.is_restricted) {
+    return (
+      <RequireAccess />
+    )
+  }
+
   const [questions, topicGroups] = await Promise.all([
     fetchQuestions(),
     fetchTopicGroups(),
