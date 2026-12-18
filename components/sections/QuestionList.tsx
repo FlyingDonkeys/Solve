@@ -82,6 +82,22 @@ export function QuestionList({ initialQuestions, topicGroups }: QuestionListProp
     void updateActivity();
   };
 
+  function handleSolveChange(
+    questionId: number,
+    solvedAt: string | null
+  ) {
+    setQuestions((previous) => previous.map((question) => question.id == questionId 
+    ? {
+      ...question,
+      question_user_junction: solvedAt === null 
+        ? [] 
+        : [{created_at: solvedAt}]
+      }
+    : question
+    ))
+    
+  }
+
   return (
     <main className="page-container flex flex-col gap-8 py-10 sm:py-14">
       <header className="flex flex-wrap items-end justify-between gap-4 mb-4">
@@ -107,7 +123,7 @@ export function QuestionList({ initialQuestions, topicGroups }: QuestionListProp
           </button>
         </div>
       )}
-      {displayedQuestions.length > 0 ? <VirtualizedQuestionFeed questions={displayedQuestions} /> : (
+      {displayedQuestions.length > 0 ? <VirtualizedQuestionFeed questions={displayedQuestions} onSolve={handleSolveChange}/> : (
         <section className="surface-panel px-6 py-14 text-center">
           <SearchX aria-hidden="true" className="mx-auto mb-4 size-7 text-muted-foreground" />
           <h2 className="text-lg font-semibold">{hasMore && !loadError ? "Looking for problems…" : selectedSubtopics.length > 0 ? "No matching problems yet" : "No problems available"}</h2>

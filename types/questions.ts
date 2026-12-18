@@ -8,6 +8,9 @@ export type QuestionWithSubtopicRelations = QuestionRow & {
     subtopic_id: number | null;
     Subtopics: SubtopicRow | null;
   }[];
+  question_user_junction: {
+    created_at: string;
+  }[];
 };
 
 export interface TopicGroup {

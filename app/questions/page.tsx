@@ -48,8 +48,8 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/questi
   }
   
   // Check if the user is restricted, guaranteed unique
-  const { data } = await adminClient.from("profiles").select("*").eq("id", user.id).single()
-  if (data && data.is_restricted) {
+  const { data: userData } = await adminClient.from("profiles").select("*").eq("id", user.id).single()
+  if (userData && userData.is_restricted) {
     return (
       <RequireAccess />
     )

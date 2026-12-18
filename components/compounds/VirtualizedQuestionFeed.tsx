@@ -8,10 +8,12 @@ import type { QuestionWithSubtopicRelations } from "@/types/questions";
 
 interface VirtualizedQuestionFeedProps {
   questions: QuestionWithSubtopicRelations[];
+  onSolve: (questionId: number, solvedAt: string | null) => void;
 }
 
 export function VirtualizedQuestionFeed({
   questions,
+  onSolve,
 }: VirtualizedQuestionFeedProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const [scrollMargin, setScrollMargin] = useState(0);
@@ -85,7 +87,7 @@ export function VirtualizedQuestionFeed({
                 transform: `translateY(${virtualItem.start - scrollMargin}px)`,
               }}
             >
-              <QuestionCard question={question} />
+              <QuestionCard question={question} onSolve={onSolve} />
             </div>
           );
         })}
