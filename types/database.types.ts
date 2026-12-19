@@ -115,17 +115,20 @@ export type Database = {
       question_user_junction: {
         Row: {
           created_at: string
+          email: string | null
           question_id: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          email?: string | null
           question_id: number
           user_id: string
         }
         Update: {
           created_at?: string
+          email?: string | null
           question_id?: number
           user_id?: string
         }

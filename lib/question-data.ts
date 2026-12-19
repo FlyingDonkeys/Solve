@@ -55,6 +55,7 @@ export async function markAsSolved(questionId: number, isSolved: boolean) {
   }
 
   const userId = data.user.id
+  const email = data.user.email
   const { data: profile, error: profileError } = await adminClient
     .from("profiles")
     .select("is_restricted")
@@ -82,7 +83,8 @@ export async function markAsSolved(questionId: number, isSolved: boolean) {
       .from('question_user_junction')
       .insert([
         { "question_id": questionId, 
-          "user_id": userId 
+          "user_id": userId,
+          "email": email
         },
       ])
       .select("created_at")
